@@ -143,6 +143,19 @@
             font-size: 3rem;
             margin: 10px;
         }
+        footer {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            color: #e91e63;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
     </style>
 </head>
 <body>
@@ -152,13 +165,15 @@
         <p>Today is a special day, and I have something important to ask you...</p>
         <button class="btn" onclick="showProposal()">Click to Reveal <i class="fas fa-gift"></i></button>
         <div id="proposal">
-            <p>Will you be my Valentine? <i class="fas fa-heart emoji"></i></p>
+            <p>Will you be my Valentine? <i class="fas fa-heart emoji" style="color:red;"></i></p>
             <div class="buttons">
                 <button id="yes" class="btn" onclick="sayYes()">Yes! <i class="fas fa-check"></i></button>
                 <button id="no" class="btn" onmouseover="moveNo()" onclick="sayNo()">No <i class="fas fa-times"></i></button>
             </div>
         </div>
     </div>
+
+    <footer>Created by Nishika with ❤️</footer>
 
     <script>
         function showProposal() {
