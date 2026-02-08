@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Proposal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #e91e63;
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background: linear-gradient(45deg, #e91e63, #f06292);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            margin: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+        }
+        .hearts {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 2em;
+            animation: float 6s infinite linear;
+            opacity: 0.8;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        #proposal {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .buttons {
+            display: none;
+            margin-top: 20px;
+        }
+        #no {
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+        .sad {
+            background: linear-gradient(135deg, #666, #999) !important;
+            color: #fff;
+        }
+        .joy {
+            background: linear-gradient(135deg, #ffeb3b, #ffc107) !important;
+        }
+        .broken-heart {
+            font-size: 4rem;
+            animation: break 1s ease-in-out;
+            display: inline-block;
+        }
+        @keyframes break {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            50% { transform: scale(0.9) rotate(-5deg); }
+            75% { transform: scale(1.05) rotate(3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .happy-message {
+            font-size: 2rem;
+            color: #e91e63;
+            animation: bounce 1s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(720deg); }
+        }
+        .emoji {
+            font-size: 3rem;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts" id="hearts"></div>
+        <h1>Happy Valentine's Day! <i class="fas fa-heart emoji"></i></h1>
+        <p>Today is a special day, and I have something important to ask you...</p>
+        <button class="btn" onclick="showProposal()">Click to Reveal <i class="fas fa-gift"></i></button>
+        <div id="proposal">
+            <p>Will you be my Valentine? <i class="fas fa-heart emoji"></i></p>
+            <div class="buttons">
+                <button id="yes" class="btn" onclick="sayYes()">Yes! <i class="fas fa-check"></i></button>
+                <button id="no" class="btn" onmouseover="moveNo()" onclick="sayNo()">No <i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showProposal() {
+            document.getElementById('proposal').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'block';
+            createHearts();
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            heartsContainer.innerHTML = '';
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function sayYes() {
+            document.body.classList.add('joy');
+            document.body.classList.remove('sad');
+            document.getElementById('proposal').innerHTML = '<p class="happy-message">Yay! You said yes! 💕 I\'m so happy! <i class="fas fa-heart emoji"></i></p>';
+            document.querySelector('.buttons').style.display = 'none';
+            createConfetti();
+        }
+
+        function sayNo() {
+            document.body.classList.add('sad');
+            document.body.classList.remove('joy');
+            document.getElementById('proposal').innerHTML = '<p>Oh no... <span class="broken-heart">💔</span> My heart is broken...</p>';
+            document.querySelector('.buttons').style.display = 'none';
+        }
+
+        function moveNo() {
+            const noButton = document.getElementById('no');
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+
+            let newLeft = Math.random() * (containerRect.width - buttonRect.width - 40) + 20;
+            let newTop = Math.random() * (containerRect.height - buttonRect.height - 40) + 20;
+
+            noButton.style.left = newLeft + 'px';
+            noButton.style.top = newTop + 'px';
+        }
+
+        function createConfetti() {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti';
+            document.body.appendChild(confettiContainer);
+            const colors = ['#ff4081', '#ffeb3b', '#4caf50', '#2196f3', '#e91e63'];
+            for (let i = 0; i < 100; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.animationDelay = Math.random() * 3 + 's';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confettiContainer.appendChild(piece);
+            }
+            setTimeout(() => {
+                confettiContainer.remove();
+            }, 4000);
+        }
+
+        // Initialize hearts on load
+        window.addEventListener('load', createHearts);
+    </script>
+</body>
+</html>
